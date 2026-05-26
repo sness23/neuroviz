@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "neuroviz"
+version = "0.0.1"
+description = "Neuroscience-viz idioms applied to LLM mechanistic interpretability"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1",
+    "transformers>=4.40",
+    "transformer-lens>=2.0",
+    "safetensors>=0.4",
+    "numpy>=1.26",
+    "typer>=0.12",
+    "rich>=13",
+]
+
+[project.scripts]
+neuroviz = "neuroviz.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/neuroviz"]
